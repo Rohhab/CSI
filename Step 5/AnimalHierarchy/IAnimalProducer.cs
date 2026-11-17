@@ -9,6 +9,7 @@ internal class DogProducer : IAnimalProducer<Dog>
 {
     public Dog Produce() => new Dog();
 }
+
 internal class EagleProducer : IAnimalProducer<Eagle>
 {
     public Eagle Produce() => new Eagle();
@@ -24,11 +25,12 @@ internal class AnimalProducer : IAnimalProducer<Animal>
     {
         var random = new Random();
 
-        return random.Next(3) switch
-        {
-            0 => new Dog(),
-            1 => new Eagle(),
-            _ => new Shark()
-        };
+        return new Dog();
+        //return random.Next(3) switch
+        //{
+        //    0 => new Dog(),
+        //    1 => new Eagle(),
+        //    _ => new Shark()
+        //};
     }
 }

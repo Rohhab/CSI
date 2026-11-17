@@ -8,11 +8,14 @@ internal partial class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-        var dogProducer = new DogProducer();
+        IAnimalProducer<Dog> dogProducer = new DogProducer();
         var eagleProducer = new EagleProducer();
         var sharkProducer = new SharkProducer();
 
-        IAnimalProducer<Animal> animalProducer1 = dogProducer;
+        IAnimalProducer<Animal> animalProducerz = new AnimalProducer();
+
+        animalProducerz = dogProducer;
+        IAnimalProducer<Animal> animalProducer1 = eagleProducer;
         IAnimalProducer<Animal> animalProducer2 = eagleProducer;
         IAnimalProducer<Animal> animalProducer3 = sharkProducer;
 
@@ -23,5 +26,13 @@ internal partial class Program
         Console.WriteLine(dog.MakeSound());
         Console.WriteLine(eagle.MakeSound());
         Console.WriteLine(shark.MakeSound());
+
+        // Contravariant
+        //IAnimalBuyer<Animal> animalBuyer = new AnimalBuyer();
+        //IAnimalBuyer<Dog> dogBuyer = new DogBuyer();
+
+        // Covariant
+        //IAnimalProducer<Animal> animalProducer = new AnimalProducer();
+        //IAnimalProducer<Dog> dogProducer66 = new DogProducer();
     }
 }
