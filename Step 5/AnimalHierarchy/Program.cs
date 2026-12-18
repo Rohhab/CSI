@@ -12,10 +12,8 @@ internal partial class Program
         var eagleProducer = new EagleProducer();
         var sharkProducer = new SharkProducer();
 
-        IAnimalProducer<Animal> animalProducerz = new AnimalProducer();
-
-        animalProducerz = dogProducer;
-        IAnimalProducer<Animal> animalProducer1 = eagleProducer;
+        IAnimalProducer<Animal> animalProducerz = dogProducer;
+        IAnimalProducer<Animal> animalProducer1 = dogProducer;
         IAnimalProducer<Animal> animalProducer2 = eagleProducer;
         IAnimalProducer<Animal> animalProducer3 = sharkProducer;
 
